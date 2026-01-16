@@ -3,19 +3,16 @@ import React, { useState, useMemo } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Word, Dictionary } from '../types';
 import { StorageService } from '../services/storage';
-import { aiHelper } from '../services/gemini';
 import { 
   ArrowLeft, 
   Plus, 
   Search, 
   Trash2, 
   Edit2,
-  Sparkles, 
   Star, 
   Info, 
   ExternalLink,
   ChevronDown,
-  Loader2,
   AlertCircle
 } from 'lucide-react';
 
@@ -24,7 +21,6 @@ const DictionaryView: React.FC<{ words: Word[]; dictionaries: Dictionary[]; onUp
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isAiLoading, setIsAiLoading] = useState(false);
   const [editingWord, setEditingWord] = useState<Word | null>(null);
 
   // Word Form State
@@ -96,14 +92,6 @@ const DictionaryView: React.FC<{ words: Word[]; dictionaries: Dictionary[]; onUp
     setEditingWord(null);
     setIsModalOpen(false);
     onUpdate();
-  };
-
-  const handleAiDefinition = async () => {
-    if (!newFrench.trim()) return;
-    setIsAiLoading(true);
-    const definition = await aiHelper.generateDefinition(newFrench);
-    setNewTranslation(definition);
-    setIsAiLoading(false);
   };
 
   const handleDeleteWord = (wordId: string) => {
@@ -238,27 +226,14 @@ const DictionaryView: React.FC<{ words: Word[]; dictionaries: Dictionary[]; onUp
             <div className="p-6 space-y-5">
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Mot en français</label>
-                <div className="flex gap-2">
-                  <input 
-                    autoFocus
-                    type="text" 
-                    value={newFrench}
-                    onChange={e => setNewFrench(e.target.value)}
-                    placeholder="Ex: Éphémère"
-                    className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
-                  />
-                  {!editingWord && (
-                    <button 
-                      onClick={handleAiDefinition}
-                      disabled={!newFrench.trim() || isAiLoading}
-                      className="px-4 bg-indigo-50 text-indigo-600 rounded-xl hover:bg-indigo-100 disabled:opacity-50 transition-all flex items-center gap-2 group"
-                      title="Générer une définition par IA"
-                    >
-                      {isAiLoading ? <Loader2 size={18} className="animate-spin" /> : <Sparkles size={18} className="group-hover:scale-110 transition-transform" />}
-                      <span className="hidden sm:inline text-xs font-bold uppercase tracking-tight">IA</span>
-                    </button>
-                  )}
-                </div>
+                <input 
+                  autoFocus
+                  type="text" 
+                  value={newFrench}
+                  onChange={e => setNewFrench(e.target.value)}
+                  placeholder="Ex: Éphémère"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Traduction ou Définition</label>
