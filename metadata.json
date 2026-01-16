@@ -1,0 +1,7 @@
+{
+  "name": "VocabMaster - Dictionnaire Personnel & Quiz",
+  "description": "Une application moderne pour apprendre le vocabulaire français avec des dictionnaires personnalisés, un suivi de maîtrise et des quiz interactifs de type Kahoot.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
